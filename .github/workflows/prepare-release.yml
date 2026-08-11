@@ -3,7 +3,8 @@ name: prepare-release
 # Caller for the shared prepare-release workflow (ADR-0004 commit-back flow).
 # A maintainer dispatches this with the target version; it opens a
 # "Release vX.Y.Z" PR that stamps app.conf + pyproject.toml to that version.
-# Merge the PR, then push the tag vX.Y.Z to trigger release.yml.
+# Merging the PR triggers release.yml, which tags and publishes — no manual tag
+# push. The only step left after the merge is approving the Splunkbase deploy.
 #
 # Note: workflow_dispatch is only available once this file exists on the
 # default branch (main).
